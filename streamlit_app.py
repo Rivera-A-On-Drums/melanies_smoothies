@@ -17,8 +17,11 @@ cnx = st.connection("snowflake")
 session = cnx.session()
 
 
-my_dataframe = session.table("Smoothies.public.fruit_options").select(col('Fruit_name'))
+my_dataframe = session.table("Smoothies.public.fruit_options").select(col('Fruit_name'),col('SEARCH_ON'))
 #st.dataframe(data=my_dataframe, use_container_width=True)
+
+pd_df=my_dataframe.to_pandas()
+st.dataframe(pd_df))
 
 
 ingredients_lists = st.multiselect(
